@@ -1,10 +1,38 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
+import { QRCodeSVG } from 'qrcode.react'
 import { ArrowRight } from 'lucide-react'
 import { HOTEL } from '../data/hotel'
 import { EASE, EASE_IO } from './ui'
 
 /** The studio's cover page: says plainly that this is a demo, then lets the viewer in. */
+const isDesktop = () => typeof window !== 'undefined' && window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine)').matches
+
 export function Entry({ onEnter }: { onEnter: () => void }) {
+  const [desktop] = useState(isDesktop)
+  if (desktop) return <DesktopGate onEnter={onEnter} />
+  return <Cover onEnter={onEnter} />
+}
+
+/** On a computer: the page is made for phones, so offer a code to scan. */
+function DesktopGate({ onEnter }: { onEnter: () => void }) {
+  const rise = (i: number) => ({ initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: 0.3 + i * 0.12, ease: EASE } })
+  return (
+    <motion.div className="gate" role="dialog" aria-modal="true" aria-label="Open on your phone" exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
+      <motion.div className="gate__photo" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6 }}><img src="img/hero.jpg" alt="" /></motion.div>
+      <div className="gate__side">
+        <motion.img className="gate__logo" src="img/studio-red.png" alt="RepixelX Studio" {...rise(0)} />
+        <motion.h1 {...rise(1)}>made for your phone</motion.h1>
+        <motion.p className="gate__for" {...rise(2)}>guest experience demo for {HOTEL.brand} {HOTEL.name}</motion.p>
+        <motion.div className="gate__qr" {...rise(3)}><QRCodeSVG value={window.location.href} size={168} fgColor="#17171a" bgColor="#ffffff" level="M" /></motion.div>
+        <motion.p className="gate__hint" {...rise(4)}>scan with your phone camera</motion.p>
+        <motion.button type="button" className="gate__skip" onClick={onEnter} {...rise(5)}>or continue on this screen<ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" /></motion.button>
+      </div>
+    </motion.div>
+  )
+}
+
+function Cover({ onEnter }: { onEnter: () => void }) {
   const rise = (i: number) => ({ initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.9, delay: 0.5 + i * 0.12, ease: EASE } })
   return (
     <motion.div className="entry" role="dialog" aria-modal="true" aria-label="Demo preview" exit={{ y: '-100%' }} transition={{ duration: 0.9, ease: EASE_IO }}>

@@ -1454,3 +1454,35 @@
 .entry__go span { font-family: 'Outfit', var(--sans); font-weight: 400; font-size: 16px; letter-spacing: 0.06em; text-transform: none; }
 .entry__go b { width: 44px; height: 44px; background: #fff; color: var(--red); }
 .entry__foot p { font-size: 11px; font-weight: 300; letter-spacing: 0.08em; color: #8b8782; }
+
+/* =========================================================
+   Pass 21: tablet layout and the desktop gate
+   ========================================================= */
+@media (min-width: 700px) {
+  .shell, .panel__sheet, .menu__sheet, .dm { max-width: 620px; }
+  .fab { right: max(16px, calc(50vw - 294px)); }
+  .tiles { grid-template-columns: repeat(3, 1fr); }
+  .tile, .tiles li:nth-child(4n + 1) .tile, .tiles li:nth-child(4n) .tile { aspect-ratio: 1 / 1.15; }
+  .mb__card { height: 62cqw; }
+  .hv__title { font-size: 9.6cqw; }
+  .story .head__title { font-size: 8.4cqw; }
+  .story__stage { max-width: 78%; margin-left: auto; margin-right: auto; }
+  .holder { max-width: 440px; margin-left: auto; margin-right: auto; }
+  .foot__thanks { font-size: 28px; }
+  .entry__mid { margin-top: 52svh; }
+  .entry__photo { object-position: 50% 45%; }
+  .menu__link { font-size: 40px; min-height: 78px; }
+}
+
+.gate { --red: #dd2630; position: fixed; inset: 0; z-index: 200; display: grid; grid-template-columns: 1.15fr 1fr; background: #fbf9f7; color: #17171a; font-family: 'Outfit', var(--sans); }
+.gate__photo { position: relative; overflow: hidden; margin: 18px 0 18px 18px; border-radius: 28px; }
+.gate__photo img { width: 100%; height: 100%; object-fit: cover; }
+.gate__side { display: grid; align-content: center; justify-items: center; padding: 40px; text-align: center; }
+.gate__logo { height: 64px; width: auto; }
+.gate h1 { margin-top: 44px; font-weight: 300; font-size: 44px; line-height: 1.1; }
+.gate__for { margin-top: 10px; font-size: 16px; color: var(--red); }
+.gate__qr { margin-top: 40px; padding: 18px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 1px #ece6df, 0 30px 50px -34px rgba(23, 23, 26, 0.45); }
+.gate__qr svg { display: block; }
+.gate__hint { margin-top: 18px; font-size: 13px; font-weight: 300; letter-spacing: 0.06em; color: #6f6b66; }
+.gate__skip { margin-top: 34px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #17171a; border-bottom: 1px solid var(--red); padding-bottom: 4px; transition: gap 0.4s var(--ease), color 0.3s; }
+.gate__skip:hover { gap: 14px; color: var(--red); }
