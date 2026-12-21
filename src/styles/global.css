@@ -1,0 +1,75 @@
+:root {
+  --ivory: #fbf7f2;
+  --paper: #fffdfa;
+  --navy: #0a4384;
+  --navy-deep: #072a55;
+  --night: #061a36;
+  --ink: #101d30;
+  --muted: #6e7482;
+  --line: #ebe3d8;
+  --ghost: #efe6d9;
+  --copper: #c27f4f;
+  --copper-dark: #9c5f35;
+  --copper-light: #ecc9a8;
+  --metal: #c27f4f;
+  --pearl: #fffdfa;
+  --display: 'Marcellus', 'Times New Roman', serif;
+  --italic: 'Playfair Display', Georgia, serif;
+  --sans: 'Montserrat', system-ui, sans-serif;
+  --ease: cubic-bezier(0.22, 0.7, 0.2, 1);
+  --ease-io: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: #05101f; -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; font-weight: inherit; }
+ul { list-style: none; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+img { display: block; max-width: 100%; }
+em { font-style: italic; }
+
+:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; border-radius: 6px; }
+
+/* One phone-width column: full screen on a phone, a framed column on a desktop. */
+.shell {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  margin: 0 auto;
+  background: var(--ivory);
+  container-type: inline-size;
+  box-shadow: 0 0 140px rgba(0, 0, 0, 0.6);
+}
+
+/* A word that rises out of its own mask. */
+.w { display: inline-block; overflow: hidden; vertical-align: top; padding: 0.06em 0.04em 0.18em; margin: -0.06em -0.04em -0.18em; }
+.w + .w { margin-left: 0.2em; }
+.w > * { display: inline-block; }
+.w--block { display: block; }
+.w--block + .w--block { margin-left: -0.04em; }
+.w--block > * { display: flex; }
+.w__em { font-family: var(--italic); font-style: italic; }
+
+.eyebrow { display: flex; align-items: center; gap: 12px; font-size: 10.5px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--copper-dark); }
+.eyebrow span { width: 30px; height: 1px; background: currentColor; opacity: 0.7; }
+.eyebrow--light { color: var(--copper-light); }
+.eyebrow--centre { justify-content: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
