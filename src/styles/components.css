@@ -1459,19 +1459,63 @@
    Pass 21: tablet layout and the desktop gate
    ========================================================= */
 @media (min-width: 700px) {
-  .shell, .panel__sheet, .menu__sheet, .dm { max-width: 620px; }
-  .fab { right: max(16px, calc(50vw - 294px)); }
-  .tiles { grid-template-columns: repeat(3, 1fr); }
-  .tile, .tiles li:nth-child(4n + 1) .tile, .tiles li:nth-child(4n) .tile { aspect-ratio: 1 / 1.15; }
-  .mb__card { height: 62cqw; }
-  .hv__title { font-size: 9.6cqw; }
-  .story .head__title { font-size: 8.4cqw; }
-  .story__stage { max-width: 78%; margin-left: auto; margin-right: auto; }
-  .holder { max-width: 440px; margin-left: auto; margin-right: auto; }
-  .foot__thanks { font-size: 28px; }
-  .entry__mid { margin-top: 52svh; }
-  .entry__photo { object-position: 50% 45%; }
-  .menu__link { font-size: 40px; min-height: 78px; }
+  /* edge to edge: the page fills the tablet, type and cards sized for it */
+  .shell, .dm { max-width: none; }
+  .shell { box-shadow: none; }
+  .panel__sheet { max-width: 580px; }
+  .menu__sheet { max-width: none; padding-left: 8%; padding-right: 8%; }
+  .fab { right: 28px; bottom: calc(26px + env(safe-area-inset-bottom)); }
+  .bar { margin-left: 28px; margin-right: 28px; }
+
+  .hv { left: 12%; right: 12%; bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .hv__eyebrow { font-size: 28px; }
+  .hv__title { font-size: 78px; }
+  .hv__sub { font-size: 21px; }
+
+  .shell .head__title { font-size: 62px; }
+  .shell .head__line { font-size: 19px; }
+
+  .story__stage { max-width: 520px; margin-left: auto; margin-right: auto; }
+  .arch { margin: -34px 0 0; }
+  .story__text { max-width: 660px; margin: 0 auto; font-size: 36px; }
+
+  .tiles { grid-template-columns: repeat(3, 1fr); gap: 16px; margin-left: 5%; margin-right: 5%; }
+  .tile, .tiles li:nth-child(4n + 1) .tile, .tiles li:nth-child(4n) .tile { aspect-ratio: 1 / 1.08; }
+
+  .mb { padding-left: 5%; padding-right: 5%; }
+  .mb__card { height: 440px; padding: 28px; }
+
+  .cards { padding-left: calc(50% - 230px); padding-right: calc(50% - 230px); gap: 20px; }
+  .card { width: 460px; }
+  .card__img { height: 560px; }
+
+  .holder { max-width: 480px; margin-left: auto; margin-right: auto; }
+  .key__big { font-size: 68px; }
+
+  .rate__card { max-width: 580px; margin-left: auto; margin-right: auto; }
+  .concierge__title { font-size: 60px; }
+
+  .foot__thanks { font-size: 32px; }
+  .foot__address { margin-bottom: 0; }
+  .foot__times { margin-bottom: 150px; }
+  .foot__word { font-size: 24cqw; }
+
+  .menu__link { font-size: 44px; min-height: 84px; }
+  .menu__word { font-size: 150px; left: -14px; }
+
+  .dm__hero { height: 380px; padding: 36px 6%; }
+  .dm__hero h2 { font-size: 64px; }
+  .dm__tabs { max-width: 600px; margin-left: auto; margin-right: auto; }
+  .dm__list { padding: 10px 6% 0; }
+  .dm__list ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 48px; }
+  .dm__bar { left: max(14px, calc(50% - 300px)); right: max(14px, calc(50% - 300px)); }
+
+  .around__photo { aspect-ratio: 16 / 9; }
+  .around__list { display: grid; grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .around__cta { max-width: 420px; margin-left: auto; margin-right: auto; }
+  .concierge .head__title { max-width: 8em; margin-left: auto; margin-right: auto; }
+  .wheel { transform: scale(1.25); transform-origin: 50% 0; margin-bottom: 40px; }
+  .promise__ic { transform: scale(1.3); }
 }
 
 .gate { --red: #dd2630; position: fixed; inset: 0; z-index: 200; display: grid; grid-template-columns: 1.15fr 1fr; background: #fbf9f7; color: #17171a; font-family: 'Outfit', var(--sans); }
@@ -1486,3 +1530,9 @@
 .gate__hint { margin-top: 18px; font-size: 13px; font-weight: 300; letter-spacing: 0.06em; color: #6f6b66; }
 .gate__skip { margin-top: 34px; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: #17171a; border-bottom: 1px solid var(--red); padding-bottom: 4px; transition: gap 0.4s var(--ease), color 0.3s; }
 .gate__skip:hover { gap: 14px; color: var(--red); }
+
+.gate { --red: #c27f4f; font-family: var(--sans); color: var(--navy-deep); }
+.gate__logo { height: 84px; }
+.gate h1 { font-family: var(--display); font-weight: 400; font-size: 46px; color: var(--navy-deep); }
+.gate__for { font-family: var(--italic); font-style: italic; font-size: 18px; color: var(--copper-dark); }
+.gate__skip { color: var(--navy-deep); }

@@ -21,9 +21,9 @@ function DesktopGate({ onEnter }: { onEnter: () => void }) {
     <motion.div className="gate" role="dialog" aria-modal="true" aria-label="Open on your phone" exit={{ opacity: 0 }} transition={{ duration: 0.6 }}>
       <motion.div className="gate__photo" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 1.6 }}><img src="img/hero.jpg" alt="" /></motion.div>
       <div className="gate__side">
-        <motion.img className="gate__logo" src="img/studio-red.png" alt="RepixelX Studio" {...rise(0)} />
+        <motion.img className="gate__logo" src="img/fortune.png" alt={`${HOTEL.brand} ${HOTEL.name}`} {...rise(0)} />
         <motion.h1 {...rise(1)}>made for your phone</motion.h1>
-        <motion.p className="gate__for" {...rise(2)}>guest experience demo for {HOTEL.brand} {HOTEL.name}</motion.p>
+        <motion.p className="gate__for" {...rise(2)}>in-house guest experience · demo</motion.p>
         <motion.div className="gate__qr" {...rise(3)}><QRCodeSVG value={window.location.href} size={168} fgColor="#17171a" bgColor="#ffffff" level="M" /></motion.div>
         <motion.p className="gate__hint" {...rise(4)}>scan with your phone camera</motion.p>
         <motion.button type="button" className="gate__skip" onClick={onEnter} {...rise(5)}>or continue on this screen<ArrowRight size={15} strokeWidth={1.5} aria-hidden="true" /></motion.button>
