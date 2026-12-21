@@ -11,7 +11,7 @@ export const HOTEL = {
   phone: '+919018081000',
   phoneLabel: '+91 90180 81000',
   whatsapp: '919018193995',
-  mapsQuery: 'Grand Riviera, 9 Gulab Singh Marg, Jammu',
+  mapsQuery: 'Fortune Riviera Jammu, 9 Gulab Singh Marg, Jammu',
   checkIn: '2:00 pm',
   checkOut: '12:00 noon',
   /** Sample values for the demo: replace with the hotel's real Wi-Fi details. */

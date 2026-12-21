@@ -13,7 +13,16 @@ export function WifiCard({ room, onCopied }: { room: string | null; onCopied: ()
       await navigator.clipboard.writeText(HOTEL.wifi.password)
       onCopied()
     } catch {
-      /* Clipboard blocked: the password is on the card to read. */
+      /* Older browsers and in-app browsers: copy through a hidden field instead. */
+      const field = document.createElement('textarea')
+      field.value = HOTEL.wifi.password
+      field.setAttribute('readonly', '')
+      field.style.cssText = 'position:fixed;opacity:0;top:0;left:0'
+      document.body.appendChild(field)
+      field.select()
+      const done = document.execCommand('copy')
+      field.remove()
+      if (done) onCopied()
     }
   }
 
