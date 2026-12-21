@@ -84,14 +84,18 @@ export function WhatsAppIcon({ size = 18 }: { size?: number }) {
  * Shows the hotel's own icon from public/img/icons/<name>.png when that file exists,
  * tinted to the surrounding text colour; otherwise shows the fallback line icon.
  */
+/** Icon files that exist in public/img/icons; others go straight to the fallback. */
+const OWN_ICONS = new Set(['alarm', 'bed', 'bell', 'clock', 'dine', 'doctor', 'shirt', 'sparkle', 'tray', 'wifi'])
+
 export function BrandIcon({ name, size, children }: { name: string; size: number; children: ReactNode }) {
   const [custom, setCustom] = useState(false)
   const src = `img/icons/${name}.png`
   useEffect(() => {
+    if (!OWN_ICONS.has(name)) return
     const probe = new Image()
     probe.onload = () => setCustom(true)
     probe.src = src
-  }, [src])
+  }, [src, name])
   if (!custom) return <>{children}</>
   return <span className="bicon" aria-hidden="true" style={{ width: size, height: size, WebkitMaskImage: `url(${src})`, maskImage: `url(${src})` }} />
 }
