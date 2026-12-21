@@ -1536,3 +1536,10 @@
 .gate h1 { font-family: var(--display); font-weight: 400; font-size: 46px; color: var(--navy-deep); }
 .gate__for { font-family: var(--italic); font-style: italic; font-size: 18px; color: var(--copper-dark); }
 .gate__skip { color: var(--navy-deep); }
+
+/* request sheet: icon sits whole inside its chip, plain send button */
+.req__hero .req__medal { width: 46px; height: 46px; display: grid; place-items: center; overflow: hidden; }
+.req__hero .req__medal > * { width: 22px !important; height: 22px !important; max-width: 22px; max-height: 22px; transform: none; }
+.req__send { margin-top: 26px; height: 56px; gap: 12px; box-shadow: none; position: relative; }
+.req__send span { position: static; width: auto; height: auto; background: none; display: grid; }
+.req__send span svg { filter: brightness(0) invert(1); }

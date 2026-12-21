@@ -52,7 +52,7 @@ export function RequestSheet({ id, pick, room, onClose }: Props) {
     <Sheet label={form.title} onClose={onClose} top>
       <header className="req__hero">
         <img src={PHOTO[id] ?? 'img/services.jpg'} alt="" />
-        <span className="req__medal"><ServiceIcon id={id} size={30} /></span>
+        <span className="req__medal"><ServiceIcon id={id} size={22} /></span>
         <div><h2>{form.title}</h2><p>{form.line}</p></div>
       </header>
 
@@ -100,15 +100,9 @@ export function RequestSheet({ id, pick, room, onClose }: Props) {
         <label><span>Anything to add?</span><input type="text" maxLength={120} placeholder="Optional" value={note} onChange={(event) => setNote(event.target.value)} /></label>
       </motion.div>
 
-      <motion.div className="req__preview" {...rise(5)} aria-label="The message the front desk will receive">
-        <small>Your message</small>
-        {lines.map((line) => <p key={line}>{line}</p>)}
-      </motion.div>
-
-      <motion.a className="req__send" href={href} target="_blank" rel="noopener noreferrer" onClick={onClose} {...rise(6)}>
+      <motion.a className="req__send" href={href} target="_blank" rel="noopener noreferrer" onClick={onClose} {...rise(5)}>
         <span><WhatsAppIcon size={20} /></span>Send on WhatsApp
       </motion.a>
-      <p className="req__foot">Opens WhatsApp with this message ready. Nothing is sent until you press send there.</p>
     </Sheet>
   )
 }
