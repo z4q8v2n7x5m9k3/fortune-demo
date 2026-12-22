@@ -1543,3 +1543,7 @@
 .req__send { margin-top: 26px; height: 56px; gap: 12px; box-shadow: none; position: relative; }
 .req__send span { position: static; width: auto; height: auto; background: none; display: grid; }
 .req__send span svg { filter: brightness(0) invert(1); }
+
+/* Footer scrolls with the page. Pinning it to the bottom made phones stutter and stick at the end of the page. */
+.foot { position: relative; bottom: auto; }
+html { overscroll-behavior-y: none; }
