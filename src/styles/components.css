@@ -1547,3 +1547,7 @@
 /* Footer scrolls with the page. Pinning it to the bottom made phones stutter and stick at the end of the page. */
 .foot { position: relative; bottom: auto; }
 html { overscroll-behavior-y: none; }
+
+/* Wi-Fi card: iPhones ignore the hidden back face, so each side is switched off at the half turn instead. */
+.key__face { transition: visibility 0s linear 0.4s, opacity 0s linear 0.4s; }
+.key__card[data-turned='false'] .key__face--back, .key__card[data-turned='true'] .key__face--front { visibility: hidden; opacity: 0; pointer-events: none; }

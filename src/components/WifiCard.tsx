@@ -36,7 +36,7 @@ export function WifiCard({ room, onCopied }: { room: string | null; onCopied: ()
 
       <Reveal className="holder">
       <div className="key">
-        <motion.div className="key__card" animate={{ rotateY: turned ? 180 : 0 }} transition={{ type: 'spring', stiffness: 70, damping: 14 }}>
+        <motion.div className="key__card" data-turned={turned} animate={{ rotateY: turned ? 180 : 0 }} transition={{ duration: 0.8, ease: [0.65, 0, 0.35, 1] }}>
           <button type="button" className="key__face key__face--front" onClick={() => setTurned(true)} aria-hidden={turned} tabIndex={turned ? -1 : 0} aria-label="Show the Wi-Fi password">
             <span className="key__top"><Logo /><b><Wifi size={17} strokeWidth={1.4} aria-hidden="true" /></b></span>
             <span className="key__mid"><small>Guest</small><span className="key__big">Wi-Fi</span></span>
