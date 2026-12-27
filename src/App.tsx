@@ -2,11 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Around } from './components/Around'
 import { Concierge } from './components/Concierge'
-import { Feedback } from './components/Feedback'
 import { RequestSheet } from './components/RequestSheet'
-import { DiningMenu } from './components/DiningMenu'
 import { Entry } from './components/Entry'
-import { MenuBanner } from './components/MenuBanner'
 import { Services } from './components/Services'
 import { Fab } from './components/Fab'
 import { Footer } from './components/Footer'
@@ -14,12 +11,16 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { Loader } from './components/Loader'
 import { Menu } from './components/Menu'
-import { Panel } from './components/Panel'
+import { DialPad, DialSheet } from './components/DialPad'
+import { GuidePage } from './components/GuidePage'
+import { Tables } from './components/Tables'
+import { Welcome } from './components/Welcome'
+import { LetterSheet } from './components/LetterSheet'
 import { Promises } from './components/Promises'
 import { Stay } from './components/Stay'
-import { Story } from './components/Story'
 import { WifiCard } from './components/WifiCard'
-import { SECTIONS, type RequestId, type SectionId } from './data/hotel'
+import type { GuideId } from './data/guide'
+import { SHOW_DEMO_SCREEN, type RequestId } from './data/hotel'
 import { glideTo } from './hooks/useSmoothScroll'
 
 /** Room number from the QR link, e.g. ?room=304 */
@@ -30,10 +31,13 @@ function readRoom(): string | null {
 
 export default function App() {
   const [room] = useState(readRoom)
-  const [entered, setEntered] = useState(false)
+  const [entered, setEntered] = useState(!SHOW_DEMO_SCREEN)
   const [loading, setLoading] = useState(true)
   const [menu, setMenu] = useState(false)
-  const [panel, setPanel] = useState<SectionId | null>(null)
+  const [dial, setDial] = useState<string | null>(null)
+  const [guide, setGuide] = useState<GuideId | null>(null)
+  const [letter, setLetter] = useState(false)
+  const closeLetter = useCallback(() => setLetter(false), [])
   const [toast, setToast] = useState(false)
   const [request, setRequest] = useState<{ id: RequestId; pick?: string } | null>(null)
   const openRequest = useCallback((id: RequestId, pick?: string) => setRequest({ id, pick }), [])
@@ -45,15 +49,6 @@ export default function App() {
     return () => clearTimeout(timer)
   }, [entered])
 
-  /** A link ending in #menu opens the dining menu directly. */
-  useEffect(() => {
-    if (!entered) return
-    const check = () => { if (window.location.hash === '#menu') setRequest({ id: 'dining' }) }
-    const timer = setTimeout(check, 2500)
-    window.addEventListener('hashchange', check)
-    return () => { clearTimeout(timer); window.removeEventListener('hashchange', check) }
-  }, [entered])
-
   useEffect(() => {
     if (!toast) return
     const timer = setTimeout(() => setToast(false), 1800)
@@ -61,17 +56,14 @@ export default function App() {
   }, [toast])
 
   const closeMenu = useCallback(() => setMenu(false), [])
-  const closePanel = useCallback(() => setPanel(null), [])
+  const closeGuide = useCallback(() => setGuide(null), [])
+  const closeDial = useCallback(() => setDial(null), [])
 
   /** Close the menu first, then glide: the scroll lock has to lift before the page can move. */
-  const fromMenu = (id: SectionId | 'story') => {
+  const fromMenu = (target: string) => {
     setMenu(false)
-    const target = id === 'story' ? 'story' : id === 'information' ? 'wifi' : 'stay'
     setTimeout(() => glideTo(target, 1.4), 520)
-    if (target === 'stay') setTimeout(() => setPanel(id as SectionId), 2000)
   }
-
-  const section = SECTIONS.find((item) => item.id === panel)
 
   return (
     <>
@@ -80,28 +72,29 @@ export default function App() {
 
       <div className="shell">
         <Header onMenu={() => setMenu(true)} ready={!loading} />
-        <Hero ready={!loading} room={room} />
+        <Hero ready={!loading} />
         <main className="sheet">
-          <Story />
-          <Services onRequest={openRequest} />
-          <MenuBanner onOpen={() => openRequest('dining')} />
-          <Stay onOpen={setPanel} />
+          <Welcome onRead={() => setLetter(true)} />
+          <Services onRequest={openRequest} onDine={() => glideTo('tables', 1.4)} />
+          <DialPad onDial={setDial} />
+          <Stay onOpen={setGuide} />
+          <Tables />
           <Promises />
           <WifiCard room={room} onCopied={() => setToast(true)} />
           <Around onRequest={openRequest} />
-          <Feedback room={room} />
           <Concierge room={room} />
         </main>
         <Footer room={room} />
       </div>
 
-      <AnimatePresence>{menu && <Menu key="menu" room={room} onClose={closeMenu} onAbout={() => fromMenu('story')} onDining={() => { setMenu(false); setTimeout(() => openRequest('dining'), 520) }} onSection={fromMenu} />}</AnimatePresence>
-      <AnimatePresence>{section && <Panel key={section.id} section={section} room={room} onClose={closePanel} onRequest={openRequest} />}</AnimatePresence>
+      <AnimatePresence>{menu && <Menu key="menu" room={room} onClose={closeMenu} onGo={fromMenu} />}</AnimatePresence>
+      <AnimatePresence>{guide && <GuidePage key="guide" start={guide} front={!request && !dial} onClose={closeGuide} onRequest={openRequest} onDial={setDial} />}</AnimatePresence>
+      <AnimatePresence>{letter && <LetterSheet key="letter" onClose={closeLetter} />}</AnimatePresence>
+      <AnimatePresence>{dial && <DialSheet key="dial" id={dial} onClose={closeDial} onRequest={(id, pick) => { setDial(null); openRequest(id, pick) }} />}</AnimatePresence>
 
-      <AnimatePresence>{request && request.id === 'dining' && <DiningMenu key="dining-menu" room={room} onClose={closeRequest} />}</AnimatePresence>
-      <AnimatePresence>{request && request.id !== 'dining' && <RequestSheet key={request.id} id={request.id} pick={request.pick} room={room} onClose={closeRequest} />}</AnimatePresence>
+      <AnimatePresence>{request && <RequestSheet key={request.id} id={request.id} pick={request.pick} room={room} onClose={closeRequest} />}</AnimatePresence>
 
-      <Fab visible={!loading && !menu && !panel && !request} onRequest={openRequest} onWifi={() => setTimeout(() => glideTo('wifi', 1.4), 350)} />
+      <Fab visible={!loading && !menu && !guide && !letter && !dial && !request} onRequest={openRequest} onGo={(target) => setTimeout(() => glideTo(target, 1.4), 350)} />
 
       <AnimatePresence>
         {toast && (

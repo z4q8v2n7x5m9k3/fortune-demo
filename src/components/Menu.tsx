@@ -1,19 +1,24 @@
 import { useEffect } from 'react'
 import { motion } from 'framer-motion'
 import { Phone, X } from 'lucide-react'
-import { HOTEL, SECTIONS, whatsapp, type SectionId } from '../data/hotel'
+import { HOTEL, whatsapp } from '../data/hotel'
 import { useLockScroll } from '../hooks/useLockScroll'
 import { EASE, EASE_IO, Logo, WhatsAppIcon } from './ui'
+
+const LINKS = [
+  ['Welcome', 'welcome'], ['Guest services', 'services'], ['Quick dial', 'directory'], ['House rules & safety', 'stay'],
+  ['Restaurants', 'tables'], ['Wi-Fi', 'wifi'], ['Explore Jammu', 'around'],
+] as const
 
 interface Props {
   room: string | null
   onClose: () => void
-  onAbout: () => void; onDining: () => void
-  onSection: (id: SectionId) => void
+  /** Receives the id of the part of the page to open. */
+  onGo: (target: string) => void
 }
 
 /** A navy curtain drops from the top; the links rise into it one by one. */
-export function Menu({ room, onClose, onAbout, onDining, onSection }: Props) {
+export function Menu({ room, onClose, onGo }: Props) {
   useLockScroll(true)
 
   useEffect(() => {
@@ -22,11 +27,6 @@ export function Menu({ room, onClose, onAbout, onDining, onSection }: Props) {
     return () => window.removeEventListener('keydown', onKey)
   }, [onClose])
 
-  const links = [
-    { label: 'About the hotel', image: 'img/story.jpg', go: onAbout },
-    { label: 'Food menu', image: 'img/tile-dining.jpg', go: onDining },
-    ...SECTIONS.map((section) => ({ label: section.title, image: section.id === 'information' ? 'img/hero.jpg' : section.image, go: () => onSection(section.id) })),
-  ]
 
   return (
     <motion.div className="menu" role="dialog" aria-modal="true" aria-label="Menu" initial={{ clipPath: 'inset(0% 0% 100% 0%)' }} animate={{ clipPath: 'inset(0% 0% 0% 0%)' }} exit={{ clipPath: 'inset(0% 0% 100% 0%)' }} transition={{ duration: 0.9, ease: EASE_IO }}>
@@ -41,10 +41,10 @@ export function Menu({ room, onClose, onAbout, onDining, onSection }: Props) {
         </div>
 
         <nav className="menu__nav">
-          {links.map((link, i) => (
-            <span className="w w--block" key={link.label}>
-              <motion.button type="button" className="menu__link" onClick={link.go} initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.34 + i * 0.07, ease: EASE }}>
-                <span>{link.label}</span>
+          {LINKS.map(([label, target], i) => (
+            <span className="w w--block" key={label}>
+              <motion.button type="button" className="menu__link" onClick={() => onGo(target)} initial={{ y: '110%' }} animate={{ y: 0 }} transition={{ duration: 1, delay: 0.34 + i * 0.07, ease: EASE }}>
+                <span>{label}</span>
               </motion.button>
             </span>
           ))}

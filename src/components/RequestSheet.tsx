@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react'
 import { motion } from 'framer-motion'
-import { Check, Minus, Plus } from 'lucide-react'
+import { Check } from 'lucide-react'
+import { REQUEST_EXT } from '../data/guide'
 import { HOTEL, REQUESTS, type RequestId } from '../data/hotel'
 import { ServiceIcon } from './serviceIcons'
 import { Sheet } from './Sheet'
 import { EASE, WhatsAppIcon } from './ui'
 
-const PHOTO: Partial<Record<RequestId, string>> = { housekeeping: 'img/tile-housekeeping.jpg', table: 'img/tile-table.jpg', laundry: 'img/tile-laundry.jpg', wake: 'img/tile-wake.jpg', cab: 'img/tile-cab.jpg' }
+const PHOTO: Partial<Record<RequestId, string>> = { housekeeping: 'img/tile-housekeeping.jpg', laundry: 'img/tile-laundry.jpg', wake: 'img/tile-wake.jpg', cab: 'img/tile-cab.jpg' }
 
 interface Props {
   id: RequestId
@@ -24,7 +25,6 @@ export function RequestSheet({ id, pick, room, onClose }: Props) {
   const [chosen, setChosen] = useState<string[]>(pick ? [pick] : [])
   const [when, setWhen] = useState(form.when?.[0] ?? '')
   const [time, setTime] = useState('07:00')
-  const [guests, setGuests] = useState(2)
   const [roomNo, setRoomNo] = useState(room ?? '')
   const [note, setNote] = useState('')
 
@@ -36,14 +36,13 @@ export function RequestSheet({ id, pick, room, onClose }: Props) {
   const lines = useMemo(() => {
     const out = [`Hello, I am a guest at ${HOTEL.brand} ${HOTEL.name}.`]
     if (id !== 'chat') out.push(`Request: ${form.title}`)
-    if (chosen.length) out.push(`${id === 'table' ? 'At' : id === 'cab' ? 'To' : 'Needed'}: ${chosen.join(', ')}`)
-    if (form.guests) out.push(`Guests: ${guests}`)
+    if (chosen.length) out.push(`${id === 'cab' ? 'To' : 'Needed'}: ${chosen.join(', ')}`)
     if (form.clock) out.push(`Time: ${time}`)
     else if (when) out.push(`When: ${when}`)
     if (roomNo.trim()) out.push(`Room: ${roomNo.trim()}`)
     if (note.trim()) out.push(`Note: ${note.trim()}`)
     return out
-  }, [id, form, chosen, guests, time, when, roomNo, note])
+  }, [id, form, chosen, time, when, roomNo, note])
 
   const href = `https://wa.me/${HOTEL.whatsapp}?text=${encodeURIComponent(lines.join('\n'))}`
   const rise = (i: number) => ({ initial: { opacity: 0, y: 16 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.7, delay: 0.12 + i * 0.07, ease: EASE } })
@@ -56,6 +55,8 @@ export function RequestSheet({ id, pick, room, onClose }: Props) {
         <div><h2>{form.title}</h2><p>{form.line}</p></div>
       </header>
 
+      {!form.choices && pick && <motion.p className="req__about" {...rise(1)}><Check size={16} strokeWidth={1.8} aria-hidden="true" />{pick}</motion.p>}
+
       {form.choices && (
         <motion.fieldset className="req__set" {...rise(1)}>
           <legend>{form.choices.label}</legend>
@@ -64,17 +65,6 @@ export function RequestSheet({ id, pick, room, onClose }: Props) {
               const on = chosen.includes(item)
               return <button key={item} type="button" className="chip" data-on={on} aria-pressed={on} onClick={() => toggle(item)}>{on && <Check size={13} strokeWidth={2} aria-hidden="true" />}{item}</button>
             })}
-          </div>
-        </motion.fieldset>
-      )}
-
-      {form.guests && (
-        <motion.fieldset className="req__set req__set--row" {...rise(2)}>
-          <legend>Guests</legend>
-          <div className="stepper">
-            <button type="button" onClick={() => setGuests((n) => Math.max(1, n - 1))} aria-label="Fewer guests"><Minus size={16} strokeWidth={1.5} aria-hidden="true" /></button>
-            <b aria-live="polite">{guests}</b>
-            <button type="button" onClick={() => setGuests((n) => Math.min(12, n + 1))} aria-label="More guests"><Plus size={16} strokeWidth={1.5} aria-hidden="true" /></button>
           </div>
         </motion.fieldset>
       )}
@@ -103,6 +93,7 @@ export function RequestSheet({ id, pick, room, onClose }: Props) {
       <motion.a className="req__send" href={href} target="_blank" rel="noopener noreferrer" onClick={onClose} {...rise(5)}>
         <span><WhatsAppIcon size={20} /></span>Send on WhatsApp
       </motion.a>
+      <p className="req__dial">Or dial <b>{REQUEST_EXT[id]}</b> from the telephone in your room</p>
     </Sheet>
   )
 }

@@ -1,9 +1,9 @@
-import { AlarmClock, CarFront, ConciergeBell, HandPlatter, Shirt, Sparkles, Stethoscope, UtensilsCrossed, type LucideIcon } from 'lucide-react'
+import { AlarmClock, CarFront, ConciergeBell, HandPlatter, Shirt, Sparkles, Stethoscope, type LucideIcon } from 'lucide-react'
 import { REQUESTS, type RequestId } from '../data/hotel'
 import { BrandIcon } from './ui'
 
 const FALLBACK: Record<RequestId, LucideIcon> = {
-  housekeeping: Sparkles, dining: HandPlatter, table: UtensilsCrossed, laundry: Shirt,
+  housekeeping: Sparkles, dining: HandPlatter, laundry: Shirt,
   wake: AlarmClock, cab: CarFront, doctor: Stethoscope, chat: ConciergeBell,
 }
 

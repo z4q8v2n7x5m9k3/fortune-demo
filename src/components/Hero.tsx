@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import { ArrowDown } from 'lucide-react'
-import { HOTEL } from '../data/hotel'
 import { glideTo } from '../hooks/useSmoothScroll'
 import { EASE } from './ui'
 
@@ -19,7 +18,7 @@ export function greeting(): string {
 }
 
 /** The photograph stays pinned and dims while the ivory sheet slides over it. */
-export function Hero({ ready, room }: { ready: boolean; room: string | null }) {
+export function Hero({ ready }: { ready: boolean }) {
   const { scrollY } = useScroll()
   const span = typeof window === 'undefined' ? 800 : window.innerHeight
   const dim = useTransform(scrollY, [0, span], [0, 0.6])
@@ -47,8 +46,10 @@ export function Hero({ ready, room }: { ready: boolean; room: string | null }) {
 
       <motion.div className="hv" style={{ opacity: fade }}>
         <motion.p className="hv__eyebrow" initial={{ opacity: 0 }} animate={ready ? { opacity: 1 } : undefined} transition={{ duration: 1.2, delay: 0.45 }}>
-          {greeting()}
+          <span>{greeting()}</span>
         </motion.p>
+        {/* One fine copper line opens from its centre, then the words rise beneath it. */}
+        <motion.div className="hv__rule" aria-hidden="true" initial={{ opacity: 0, scaleX: 0 }} animate={ready ? { opacity: 1, scaleX: 1 } : undefined} transition={{ duration: 1.3, delay: 0.5, ease: EASE }}></motion.div>
         <h1 className="hv__title" aria-label="Good to have you with us.">
           {['Good to have', 'you with us.'].map((line, i) => (
             <span key={line} aria-hidden="true">
@@ -56,12 +57,9 @@ export function Hero({ ready, room }: { ready: boolean; room: string | null }) {
             </span>
           ))}
         </h1>
-        <motion.p className="hv__sub" initial={{ opacity: 0, y: 12 }} animate={ready ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 1, delay: 1.1, ease: EASE }}>
-          Everything for your stay, in one place.
-        </motion.p>
-        <motion.button type="button" className="hv__go" onClick={() => glideTo('story')} initial={{ opacity: 0, y: 16 }} animate={ready ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 1, delay: 1.3, ease: EASE }}>
+        <motion.button type="button" className="hv__go" onClick={() => glideTo('welcome')} initial={{ opacity: 0, y: 16 }} animate={ready ? { opacity: 1, y: 0 } : undefined} transition={{ duration: 1, delay: 1.3, ease: EASE }}>
           <span>Explore the hotel</span>
-          <b aria-hidden="true"><ArrowDown size={16} strokeWidth={1.4} /></b>
+          <b aria-hidden="true"><ArrowDown size={17} strokeWidth={1.4} /></b>
         </motion.button>
         <div className="hv__dots" aria-hidden="true">{SLIDES.map((slide, i) => <i key={slide.src} data-on={i === shown} />)}</div>
       </motion.div>
